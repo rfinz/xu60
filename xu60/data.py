@@ -148,7 +148,6 @@ def changes(v1, v2):
         else:
             f_soff = f_eoff = len(v1.data[0:tlines[0].content_offset].decode('utf-8')) - total_off
 
-        print([(l.origin, l.content_offset, l.content) for l in h.lines], total_off)
         total_off += sum([len(t.content) for t in tlines] + [len(f.content) * -1 for f in flines])
         
         c += [{
