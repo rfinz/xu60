@@ -131,16 +131,17 @@ def changes(v1, v2):
         context_lines=0
     )
     total_off = 0
+    utf_off = 0
     
     for h in patch.hunks:
         tlines = [l for l in h.lines if l.origin == '+'] # to lines
         flines = [l for l in h.lines if l.origin == '-'] # from lines
         
         if tlines:
-            t_soff = len(v1.data[0:tlines[0].content_offset].decode('utf-8'))
-            t_eoff = max([len(v1.data[0:t.content_offset].decode('utf-8')) + len(t.content) for t in tlines])
+            t_soff = len(v2.data[0:tlines[0].content_offset].decode('utf-8'))
+            t_eoff = max([len(v2.data[0:t.content_offset].decode('utf-8')) + len(t.content) for t in tlines])
         else:
-            t_soff = t_eoff = len(v1.data[0:flines[0].content_offset].decode('utf-8'))
+            t_soff = t_eoff = len(v2.data[0:flines[0].content_offset].decode('utf-8')) + total_off - utf_off
 
         if flines:
             f_soff = len(v1.data[0:flines[0].content_offset].decode('utf-8'))
@@ -149,6 +150,7 @@ def changes(v1, v2):
             f_soff = f_eoff = len(v1.data[0:tlines[0].content_offset].decode('utf-8')) - total_off
 
         total_off += sum([len(t.content) for t in tlines] + [len(f.content) * -1 for f in flines])
+        utf_off += sum([len(t.raw_content) - len(t.content) for t in tlines])
         
         c += [{
             "from": f"{f_soff}/-/{f_eoff}",
