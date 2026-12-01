@@ -16,7 +16,7 @@
      for xC in <xu60-change/> in me
      set logging to false
      set :type to @xu-type of xC
-     set :count to @xu-count of xC mod 5
+     set :count to @xu-count of xC mod 6
      set @data-highlight-mod of xC to :count
      call ranges.getOrInsert(:type + :count, []) then set rA to it
      js(me, xC, logging)

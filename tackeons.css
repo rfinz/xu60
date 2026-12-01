@@ -7871,7 +7871,12 @@ xu60-change[xu-type="xu-target"][data-highlight-mod="3"]::after {
 
 xu60-change[xu-type="xu-target"][data-highlight-mod="4"]::after {
     content: attr(data-mark);
-    background-color: rgba(213,94,0, 1);
+    background-color: rgba(230,159,0, 1);
+}
+
+xu60-change[xu-type="xu-target"][data-highlight-mod="5"]::after {
+    content: attr(data-mark);
+    background-color: rgba(86,180,233, 1);
 }
 
 xu60-change[xu-type="xu-origin"][data-highlight-mod="0"]::after {
@@ -7883,7 +7888,7 @@ xu60-change[xu-type="xu-origin"][data-highlight-mod="0"]::after {
 xu60-change[xu-type="xu-origin"][data-highlight-mod="1"]::after {
     content: attr(data-mark);
     background-color: rgba(240,228,66, .05);
-    text-decoration: rgba(240,228,66, 1) dotted underline overline 3px;
+    text-decoration: rgba(240,228,66, 1) dashed underline overline 3px;
 }
 
 xu60-change[xu-type="xu-origin"][data-highlight-mod="2"]::after {
@@ -7895,13 +7900,19 @@ xu60-change[xu-type="xu-origin"][data-highlight-mod="2"]::after {
 xu60-change[xu-type="xu-origin"][data-highlight-mod="3"]::after {
     content: attr(data-mark);
     background-color: rgba(204,121,167, .05);
-    text-decoration: rgba(204,121,167, 1) dotted underline overline 3px;
+    text-decoration: rgba(204,121,167, 1) dashed underline overline 3px;
 }
 
 xu60-change[xu-type="xu-origin"][data-highlight-mod="4"]::after {
     content: attr(data-mark);
-    background-color: rgba(213,94,0, .05);
-    text-decoration: rgba(213,94,0, 1) dotted underline overline 3px;
+    background-color: rgba(230,159,0, .05);
+    text-decoration: rgba(230,159,0, 1) dotted underline overline 3px;
+}
+
+xu60-change[xu-type="xu-origin"][data-highlight-mod="5"]::after {
+    content: attr(data-mark);
+    background-color: rgba(86,180,233, .05);
+    text-decoration: rgba(86,180,233, 1) dashed underline overline 3px;
 }
 
 
@@ -7920,7 +7931,7 @@ xu60-change[xu-type="xu-origin"][data-highlight-mod="4"]::after {
 
 ::highlight(xu-origin1) {
     background-color: rgba(240,228,66, .05);
-    text-decoration: rgba(240,228,66, 1) dotted underline overline 3px;
+    text-decoration: rgba(240,228,66, 1) dashed underline overline 3px;
 
 }
 
@@ -7939,16 +7950,25 @@ xu60-change[xu-type="xu-origin"][data-highlight-mod="4"]::after {
 
 ::highlight(xu-origin3) {
     background-color: rgba(204,121,167, .05);
-    text-decoration: rgba(204,121,167, 1) dotted underline overline 3px;
+    text-decoration: rgba(204,121,167, 1) dashed underline overline 3px;
 }
 
 ::highlight(xu-target4) {
-    background-color: rgba(213,94,0, .3);
+    background-color: rgba(230,159,0, .3);
 }
 
 ::highlight(xu-origin4) {
-    background-color: rgba(213,94,0, .05);
-    text-decoration: rgba(213,94,0, 1) dotted underline overline 3px;
+    background-color: rgba(230,159,0, .05);
+    text-decoration: rgba(230,159,0, 1) dotted underline overline 3px;
+}
+
+::highlight(xu-target5) {
+    background-color: rgba(86,180,233, .3);
+}
+
+::highlight(xu-origin5) {
+    background-color: rgba(86,180,233, .05);
+    text-decoration: rgba(86,180,233, 1) dashed underline overline 3px;
 }
 
 /* o8 glow truncate w-25-xl w-10 h7 blur2-s blur1-m */
