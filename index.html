@@ -66,8 +66,8 @@
     <script type="text/hyperscript">
      behavior ScrollLock
      set @data-locked-scroll to 'true'
-     on scroll throttled at 10ms queue first
-     tell <[data-locked-scroll]/> where it is not me 
+     on scroll queue none
+     tell <[data-locked-scroll]/> where (it is not me) and (it does not match .xu-active)
      set your scrollTop to my scrollTop
      on click
      if I do not match .xu-active then
