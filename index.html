@@ -58,8 +58,11 @@
      set r to rA[1]
      js(k, r, xC) CSS.highlights.set(k, new Highlight(...r)); end
      end
-     
      end
+
+     def connect(me)
+     end
+
     </script>
   </head>
   <body class="debug-grid f-antique">
@@ -120,6 +123,7 @@
 
                on xu60:version:done queue last
                highlight(me)
+               connect(me)
                set :time to (event.detail.sender's @xu-time as Number) * 1000
                make a <div.tc.bb.sticky.bg-white/> then set its textContent to Temporal.Instant.fromEpochMilliseconds(:time).toLocaleString()
                set its *top to 0
