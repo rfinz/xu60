@@ -10,16 +10,16 @@
     <script src="https://cdn.jsdelivr.net/npm/hyperscript.org@0.9.94/dist/ext/component.min.js"></script>
     <script type="text/hyperscript-component" src="/components/xu_hyperscript-components.html"></script>
     <script type="text/hyperscript">
-     def highlight(me)
+     def highlight()
      if not CSS.highlights then exit end
      make a Map then set ranges to it
-     for xC in <xu60-change/> in me
+     for xC in <xu60-change/> in $display
      set logging to false
      set :type to @xu-type of xC
      set :count to @xu-count of xC mod 6
      set @data-highlight-mod of xC to :count
      call ranges.getOrInsert(:type + :count, []) then set rA to it
-     js(me, xC, logging)
+     js(xC, logging)
      if(logging) console.log("CHANGE", xC);
      let r = new Range();
      let n = Number(xC.getAttribute('xu-highlight'));
@@ -60,7 +60,37 @@
      end
      end
 
-     def connect(me)
+     def connect()
+     set lines to []
+     for xC in <xu60-change[xu-type="xu-origin"]/> in $display
+     set target to xC's @id split by "_"
+     pick items 0 to 1 inclusive of target then put it joined by "_" into target
+     set target to first from (<xu60-change[xu-type="xu-target"]/> where its @id ends with target)
+     if not target then break end
+
+     measure xC then
+     set x1 to its x
+     set y1 to (its y + its bottom) / 2
+
+     measure closest .panel to xC then
+     set offX1 to its width
+
+     measure target then
+     set x2 to its x
+     set y2 to (its y + its bottom) / 2
+
+     -- highlights at point enhancement planned
+
+     set xS to (x2 - (x1 + offX1))
+     set yS to (y2 - y1)
+
+     if x1 != 0 and x2 != 0 and (xS * xS) + (yS * yS) < 10000 then
+     append {x1: x1 + offX1, y1: y1, x2: x2, y2: y2} to lines
+     end
+
+     end
+
+     set $lines to lines
      end
 
     </script>
@@ -70,15 +100,18 @@
      behavior ScrollLock
      set @data-locked-scroll to 'true'
      on scroll queue none
+     connect()
      tell <[data-locked-scroll]/> where (it is not me) and (it does not match .xu-active)
      set your scrollTop to my scrollTop
      on click
+     set $lines to []
      if I do not match .xu-active then
      take .xu-active with .xu-other then wait 300ms
      then scroll to the center of me in #readme-app smoothly then settle
      then wait 300ms
      scroll to the center of me in #readme-app smoothly
      end
+     connect()
      end
     </script>    
     
@@ -107,6 +140,38 @@
        </div>
        #end
       </script>
+
+      <script type="text/hyperscript-template"
+              _="init
+                    default ^bbox to {height: 0}
+                    settle #readme-app
+                    set ^initialScroll to window.scrollY
+                    measure #readme-app
+                    then set ^bbox to it
+                    set #subspace's *top to ^bbox.top + ^initialScroll
+                    end
+
+                    on resize from window
+                    settle #readme-app
+                    measure #readme-app
+                    then set mRA to it
+                    then log it
+
+                    if ^bbox.height != mRA.height then
+                    set ^bbox to mRA
+                    set ^initialScroll to window.scrollY
+                    set #subspace's *top to ^bbox.top + ^initialScroll
+                    end
+                    "
+              live>
+       <svg id="subspace" height="${^bbox.height}" width="100%" class="absolute left-0 z--1" style="pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
+       #for l in $lines
+       <line x1="${l.x1}" y1="${(l.y1 - ^bbox.top) - (^initialScroll - window.scrollY)}" x2="${l.x2}" y2="${(l.y2 - ^bbox.top) - (^initialScroll - window.scrollY)}"
+       stroke="red" stroke-width="4" stroke-linecap="round"></line>
+       #end
+       </svg>
+      </script>
+
       <div id="readme-app"
            xu-doc="/README.md"
            _="init
@@ -122,8 +187,6 @@
                end
 
                on xu60:version:done queue last
-               highlight(me)
-               connect(me)
                set :time to (event.detail.sender's @xu-time as Number) * 1000
                make a <div.tc.bb.sticky.bg-white/> then set its textContent to Temporal.Instant.fromEpochMilliseconds(:time).toLocaleString()
                set its *top to 0
@@ -133,7 +196,9 @@
                then put it after event.detail.sender
                end
 
-               on scroll queue none    
+               when $display changes highlight() end
+
+               on scroll queue none
                if my scrollLeft + my clientWidth > my scrollWidth - 50 then
                set :c to first <xu60-version/> in $display[$display.length-1]
                set :next to :c's @xu-next
@@ -168,8 +233,9 @@
                end
                set $display to <div.panel:not([hidden])/> in me
                end
+               connect()
                "
-           class="flex flex-nowrap items-end nowrap h7ish p4 overflow-x-scroll trans-all"
+           class="flex flex-nowrap items-end nowrap h-auto py1 px4 overflow-x-scroll trans-all"
       >
       </div>
       <p class="slate-gray-2 tc bg-white">&uarr;&uarr;&uarr; under construction &uarr;&uarr;&uarr;</p>

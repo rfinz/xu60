@@ -26,7 +26,7 @@
         put 'xu-target' into its @xu-type
         if :change == 0 then put '&times;' into its @data-mark end
         if :change == 1 then put '&nbsp;' into its @data-mark end
-        set its id to @xu-previous + '_' + f[0] + '-' + f[1] + '_to_' + @xu-current + '_' + c[0] + '-' + c[1]
+        set its id to  @xu-current + '_' + c[0] + '-' + c[1] + '_accepts_' + @xu-previous + '_' + f[0] + '-' + f[1]
         append [c[0] as Number, it] to marks
         increment :count
         end
@@ -42,7 +42,7 @@
         put 'xu-origin' into its @xu-type
         if :change == 0 then put '&harr;' into its @data-mark end
         if :change == 1 then put '&nbsp;' into its @data-mark end
-        set its id to @xu-current + '_' + c[0] + '-' + c[1] + '_to_' + @xu-next + '_' + f[0] + '-' + f[1]
+        set its id to @xu-current + '_' + c[0] + '-' + c[1] + '_becomes_' + @xu-next + '_' + f[0] + '-' + f[1]
         append [c[0] as Number, it] to marks
         increment :count
         end
