@@ -7927,7 +7927,7 @@ xu60-change[xu-type="xu-origin"][data-highlight-mod="5"]::after {
 }
 
 ::highlight(xu-target1) {
-    background-color: rgba(240,228,66, .3);;
+    background-color: rgba(240,228,66, .3);
 }
 
 ::highlight(xu-origin1) {
