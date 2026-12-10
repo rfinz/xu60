@@ -10,15 +10,35 @@
     <script src="https://cdn.jsdelivr.net/npm/hyperscript.org@0.9.94/dist/ext/component.min.js"></script>
     <script type="text/hyperscript-component" src="/components/xu_hyperscript-components.html"></script>
     <script type="text/hyperscript">
+     init
+     js()
+     const s = new CSSStyleSheet();
+     document.adoptedStyleSheets.push(s);
+     return s
+     end
+     set $hiStyles to it
+     set $hiColors to [
+         "rgba(0,158,115, .3)",
+         "rgba(240,228,66, .3)",
+         "rgba(0,114,178, .3)",
+         "rgba(204,121,167, .3)",
+         "rgba(230,159,0, .3)",
+         "rgba(86,180,233, .3)"
+     ]
+     end
+
      def highlight()
      if not CSS.highlights then exit end
      make a Map then set ranges to it
+     set rules to ""
      for xC in <xu60-change/> in $display
      set logging to false
      set :type to @xu-type of xC
      set :count to @xu-count of xC mod 6
      set @data-highlight-mod of xC to :count
-     call ranges.getOrInsert(:type + :count, []) then set rA to it
+     set rulename to `xu-${xC's @id}`
+     call ranges.getOrInsert(rulename, []) then set rA to it
+     append `::highlight(${rulename}){background-color: ${$hiColors[:count]}} ` to rules
      js(xC, logging)
      if(logging) console.log("CHANGE", xC);
      let r = new Range();
@@ -52,7 +72,9 @@
      end
      append it to rA
      end
-     
+
+     $hiStyles.replace(rules)
+
      for rA in ranges
      set k to rA[0]
      set r to rA[1]
@@ -68,24 +90,27 @@
      set target to first from (<xu60-change[xu-type="xu-target"]/> where its @id ends with target)
      if not target then break end
 
-     measure xC then
-     set x1 to its x
-     set y1 to (its y + its bottom) / 2
+     set hO to CSS.highlights.get(`xu-${@id of xC}`)
+     if not hO then break end
+     set hO to (the first from hO.values()).getBoundingClientRect()
+
+     set x1 to hO.right
+     set y1 to hO.y + (hO.height / 2)
 
      measure closest .panel to xC then
-     set offX1 to its width
+     set offX1 to its right
 
-     measure target then
-     set x2 to its x
-     set y2 to (its y + its bottom) / 2
+     set hT to CSS.highlights.get(`xu-${@id of target}`)
+     if not hT then break end
+     set hT to (the first from hT.values()).getBoundingClientRect()
 
-     -- highlights at point enhancement planned
+     set x2 to hT.x
+     set y2 to hT.y + (hT.height / 2)
 
-     set xS to (x2 - (x1 + offX1))
-     set yS to (y2 - y1)
+     set color to $hiColors[(@data-highlight-mod of xC)]
 
-     if x1 != 0 and x2 != 0 and (xS * xS) + (yS * yS) < 10000 then
-     append {x1: x1 + offX1, y1: y1, x2: x2, y2: y2} to lines
+     if x1 != 0 and x2 != 0 then
+     append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color} to lines
      end
 
      end
@@ -163,10 +188,10 @@
                     end
                     "
               live>
-       <svg id="subspace" height="${^bbox.height}" width="100%" class="absolute left-0 z--1" style="pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
+       <svg id="subspace" height="${^bbox.height}" width="100%" class="absolute left-0 z-5" style="pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
        #for l in $lines
        <line x1="${l.x1}" y1="${(l.y1 - ^bbox.top) - (^initialScroll - window.scrollY)}" x2="${l.x2}" y2="${(l.y2 - ^bbox.top) - (^initialScroll - window.scrollY)}"
-       stroke="red" stroke-width="4" stroke-linecap="round"></line>
+       stroke="${l.color}" stroke-width="4" stroke-linecap="round"></line>
        #end
        </svg>
       </script>
