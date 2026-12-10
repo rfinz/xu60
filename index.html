@@ -33,12 +33,8 @@
      set rules to ""
      for xC in <xu60-change/> in $display
      set logging to false
-     set :type to @xu-type of xC
-     set :count to @xu-count of xC mod 6
-     set @data-highlight-mod of xC to :count
      set rulename to `xu-${xC's @id}`
      call ranges.getOrInsert(rulename, []) then set rA to it
-     append `::highlight(${rulename}){background-color: ${$hiColors[:count]}} ` to rules
      js(xC, logging)
      if(logging) console.log("CHANGE", xC);
      let r = new Range();
@@ -72,8 +68,6 @@
      end
      append it to rA
      end
-
-     $hiStyles.replace(rules)
 
      for rA in ranges
      set k to rA[0]
@@ -129,7 +123,6 @@
      tell <[data-locked-scroll]/> where (it is not me) and (it does not match .xu-active)
      set your scrollTop to my scrollTop
      on click
-     set $lines to []
      if I do not match .xu-active then
      take .xu-active with .xu-other then wait 300ms
      then scroll to the center of me in #readme-app smoothly then settle
@@ -218,6 +211,12 @@
                make a <div.tc.bt.sticky.bg-white/> then set its textContent to event.detail.sender's @xu-message
                set its *bottom to 0
                then put it after event.detail.sender
+               for xC in <xu60-change/> in event.detail.sender
+               set :count to @xu-count of xC mod 6
+               set @data-highlight-mod of xC to :count
+               set rulename to `xu-${xC's @id}`
+               $hiStyles.insertRule(`::highlight(${rulename}){background-color: ${$hiColors[:count]}}`)
+               end
                end
 
                when $display changes highlight() end
