@@ -35,6 +35,7 @@
      set logging to false
      set rulename to `xu-${xC's @id}`
      call ranges.getOrInsert(rulename, []) then set rA to it
+     if rA.length == 0 then
      js(xC, logging)
      if(logging) console.log("CHANGE", xC);
      let r = new Range();
@@ -68,6 +69,7 @@
      end
      append it to rA
      end
+     end
 
      for rA in ranges
      set k to rA[0]
@@ -78,7 +80,7 @@
 
      def connect()
      set lines to []
-     for xC in <xu60-change[xu-type="xu-origin"]/> in $display
+     for xC in (<xu60-change[xu-type="xu-origin"]/> in $display)
      set target to xC's @id split by "_"
      pick items 0 to 1 inclusive of target then put it joined by "_" into target
      set target to first from (<xu60-change[xu-type="xu-target"]/> where its @id ends with target)
@@ -104,7 +106,7 @@
      set color to $hiColors[(@data-highlight-mod of xC)]
 
      if x1 != 0 and x2 != 0 then
-     append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color} to lines
+     append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color, origin: xC, target: target} to lines
      end
 
      end
@@ -112,16 +114,51 @@
      set $lines to lines
      end
 
+     def updateLines()
+     set lines to []
+     for l in $lines
+     set xC to l.origin
+     set target to l.target
+
+     set hO to CSS.highlights.get(`xu-${@id of xC}`)
+     if not hO then break end
+     set hO to (the first from hO.values()).getBoundingClientRect()
+
+     set x1 to hO.right
+     set y1 to hO.y + (hO.height / 2)
+
+     measure closest .panel to xC then
+     set offX1 to its right
+
+     set hT to CSS.highlights.get(`xu-${@id of target}`)
+     if not hT then break end
+     set hT to (the first from hT.values()).getBoundingClientRect()
+
+     set x2 to hT.x
+     set y2 to hT.y + (hT.height / 2)
+
+     set color to $hiColors[(@data-highlight-mod of xC)]
+
+     if x1 != 0 and x2 != 0 then
+     append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color, origin: xC, target: target} to lines
+     end
+
+     end
+     set $lines to lines
+     end
     </script>
   </head>
   <body class="debug-grid f-antique">
     <script type="text/hyperscript">
      behavior ScrollLock
      set @data-locked-scroll to 'true'
+
      on scroll queue none
-     connect()
      tell <[data-locked-scroll]/> where (it is not me) and (it does not match .xu-active)
      set your scrollTop to my scrollTop
+     trigger xu60:scroller:moved
+     end
+
      on click
      if I do not match .xu-active then
      take .xu-active with .xu-other then wait 300ms
@@ -129,7 +166,7 @@
      then wait 300ms
      scroll to the center of me in #readme-app smoothly
      end
-     connect()
+     trigger xu60:scroller:moved
      end
     </script>    
     
@@ -183,8 +220,12 @@
               live>
        <svg id="subspace" height="${^bbox.height}" width="100%" class="absolute left-0 z-5" style="pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
        #for l in $lines
+       #if ((l.y1 - ^bbox.top) - (^initialScroll - window.scrollY) > 0) or ((l.y2 - ^bbox.top) - (^initialScroll - window.scrollY) > 0)
+       #if l.x2 > 0
        <line x1="${l.x1}" y1="${(l.y1 - ^bbox.top) - (^initialScroll - window.scrollY)}" x2="${l.x2}" y2="${(l.y2 - ^bbox.top) - (^initialScroll - window.scrollY)}"
        stroke="${l.color}" stroke-width="4" stroke-linecap="round"></line>
+       #end
+       #end
        #end
        </svg>
       </script>
@@ -219,7 +260,11 @@
                end
                end
 
-               when $display changes highlight() end
+               on xu60:scroller:moved throttled at 16ms queue none
+               updateLines()
+               end
+
+               when $display changes highlight() then connect() end
 
                on scroll queue none
                if my scrollLeft + my clientWidth > my scrollWidth - 50 then
@@ -256,7 +301,7 @@
                end
                set $display to <div.panel:not([hidden])/> in me
                end
-               connect()
+               trigger xu60:scroller:moved
                "
            class="flex flex-nowrap items-end nowrap h-auto py1 px4 overflow-x-scroll trans-all"
       >
