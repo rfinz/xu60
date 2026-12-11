@@ -7800,6 +7800,7 @@ img { display: block; max-width: 100%; }
 #readme-app {
     scroll-snap-type: x proximity;
     scrollbar-width: none;
+    overscroll-behavior-x: contain;
 }
 
 @container (min-width:80em) {

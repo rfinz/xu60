@@ -153,7 +153,7 @@
      behavior ScrollLock
      set @data-locked-scroll to 'true'
 
-     on scroll queue none
+     on scroll queue last
      tell <[data-locked-scroll]/> where (it is not me) and (it does not match .xu-active)
      set your scrollTop to my scrollTop
      trigger xu60:scroller:moved
@@ -221,7 +221,7 @@
        <svg id="subspace" height="${^bbox.height}" width="100%" class="absolute left-0 z-5" style="pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
        #for l in $lines
        #if ((l.y1 - ^bbox.top) - (^initialScroll - window.scrollY) is between 0 and #subspace's @height) or ((l.y2 - ^bbox.top) - (^initialScroll - window.scrollY) is between 0 and #subspace's @height)
-       #if l.x2 > 0
+       #if l.x2 > 0 and l.x1 < ^bbox.width
        <line x1="${l.x1}" y1="${(l.y1 - ^bbox.top) - (^initialScroll - window.scrollY)}" x2="${l.x2}" y2="${(l.y2 - ^bbox.top) - (^initialScroll - window.scrollY)}"
        stroke="${l.color}" stroke-width="4" stroke-linecap="round"></line>
        #end
@@ -308,7 +308,7 @@
                if displayIDs != ^displayIDs then set ^displayIDs to displayIDs end
                end
                "
-           class="flex flex-nowrap items-end gc5-l gc4-m gc3-s nowrap h-auto py1 px4 overflow-x-scroll trans-all"
+           class="flex flex-nowrap items-end gc5-l gc4-m gc3 nowrap h-auto py1 px4 overflow-x-scroll trans-all"
       >
       </div>
       <p class="slate-gray-2 tc bg-white">&uarr;&uarr;&uarr; under construction &uarr;&uarr;&uarr;</p>
