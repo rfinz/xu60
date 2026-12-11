@@ -35,7 +35,7 @@
      set logging to false
      set rulename to `xu-${xC's @id}`
      call ranges.getOrInsert(rulename, []) then set rA to it
-     if rA.length == 0 then
+     if rA is empty then
      js(xC, logging)
      if(logging) console.log("CHANGE", xC);
      let r = new Range();
@@ -183,14 +183,14 @@
       <p class="slate-gray-2 tc bg-white">&darr;&darr;&darr; <b class="dim">xu60</b> demo application under construction &darr;&darr;&darr;</p>
 
       <script type="text/hyperscript-template" id="panel">
-       <div _="install ScrollLock" xu-object=${oid} class="panel mx2 outline bg-white w-25 flex-none truncate o8 glow h7 f-mono-code xu-other">
+       <div _="install ScrollLock" xu-object=${oid} class="panel outline bg-white w-25 flex-none truncate o8 glow h7 f-mono-code xu-other">
          <xu60-version class="pre h-100" xu-object=${oid}>Loading...</xu-version>
        </div>
       </script>
       
       <script type="text/hyperscript-template" id="scroller">
        #for v in versions
-        <div _="install ScrollLock" xu-object=${v} class="panel mx2 outline bg-white w-25 flex-none truncate o8 glow h7 f-mono-code xu-other">
+        <div _="install ScrollLock" xu-object=${v} class="panel outline bg-white w-25 flex-none truncate o8 glow h7 f-mono-code xu-other">
           <xu60-version class="pre h-100" xu-object=${v}>Loading...</xu-version>
        </div>
        #end
@@ -220,7 +220,7 @@
               live>
        <svg id="subspace" height="${^bbox.height}" width="100%" class="absolute left-0 z-5" style="pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
        #for l in $lines
-       #if ((l.y1 - ^bbox.top) - (^initialScroll - window.scrollY) > 0) or ((l.y2 - ^bbox.top) - (^initialScroll - window.scrollY) > 0)
+       #if ((l.y1 - ^bbox.top) - (^initialScroll - window.scrollY) is between 0 and #subspace's @height) or ((l.y2 - ^bbox.top) - (^initialScroll - window.scrollY) is between 0 and #subspace's @height)
        #if l.x2 > 0
        <line x1="${l.x1}" y1="${(l.y1 - ^bbox.top) - (^initialScroll - window.scrollY)}" x2="${l.x2}" y2="${(l.y2 - ^bbox.top) - (^initialScroll - window.scrollY)}"
        stroke="${l.color}" stroke-width="4" stroke-linecap="round"></line>
@@ -242,6 +242,7 @@
                add .xu-active to last .panel in me
                remove .xu-other from last .panel in me
                scroll to first .xu-active in me
+               set ^displayIDs to $display mapped to @xu-object
                end
 
                on xu60:version:done queue last
@@ -264,9 +265,9 @@
                updateLines()
                end
 
-               when $display changes highlight() then connect() end
+               when ^displayIDs changes highlight() then connect() end
 
-               on scroll queue none
+               on scroll
                trigger xu60:scroller:moved
                if my scrollLeft + my clientWidth > my scrollWidth - 50 then
                set :c to first <xu60-version/> in $display[$display.length-1]
@@ -284,6 +285,8 @@
                pick items start to ($display.length - 5) of $display then hide it with hidden
                end
                set $display to <div.panel:not([hidden])/> in me
+               set displayIDs to $display mapped to @xu-object
+               if displayIDs != ^displayIDs then set ^displayIDs to displayIDs end
                end
                
                if my scrollLeft is 0 then
@@ -301,10 +304,11 @@
                scroll me right by 1px instantly
                end
                set $display to <div.panel:not([hidden])/> in me
+               set displayIDs to $display mapped to @xu-object
+               if displayIDs != ^displayIDs then set ^displayIDs to displayIDs end
                end
-               trigger xu60:scroller:moved
                "
-           class="flex flex-nowrap items-end nowrap h-auto py1 px4 overflow-x-scroll trans-all"
+           class="flex flex-nowrap items-end gc5-l gc4-m gc3-s nowrap h-auto py1 px4 overflow-x-scroll trans-all"
       >
       </div>
       <p class="slate-gray-2 tc bg-white">&uarr;&uarr;&uarr; under construction &uarr;&uarr;&uarr;</p>

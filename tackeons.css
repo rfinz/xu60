@@ -7815,6 +7815,7 @@ img { display: block; max-width: 100%; }
         scroll-snap-align: center;
         scroll-margin: 0;
 
+        overscroll-behavior-y: none;
         content-visibility: auto;
     }
 }
@@ -7832,6 +7833,7 @@ img { display: block; max-width: 100%; }
         scroll-snap-align: center;
         scroll-margin: 0;
 
+        overscroll-behavior-y: none;
         content-visibility: auto;
     }
 }
