@@ -7814,6 +7814,8 @@ img { display: block; max-width: 100%; }
         scroll-snap-stop: always;
         scroll-snap-align: center;
         scroll-margin: 0;
+
+        content-visibility: auto;
     }
 }
 
@@ -7829,6 +7831,8 @@ img { display: block; max-width: 100%; }
         scroll-snap-stop: always;
         scroll-snap-align: center;
         scroll-margin: 0;
+
+        content-visibility: auto;
     }
 }
 
@@ -7838,6 +7842,8 @@ img { display: block; max-width: 100%; }
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+
+        content-visibility: auto;
     }
 }
 
@@ -7847,6 +7853,8 @@ img { display: block; max-width: 100%; }
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+
+        content-visibility: auto;
     }
 }
 

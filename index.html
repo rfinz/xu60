@@ -161,12 +161,12 @@
 
      on click
      if I do not match .xu-active then
+     empty #subspace
      take .xu-active with .xu-other then wait 300ms
      then scroll to the center of me in #readme-app smoothly then settle
      then wait 300ms
      scroll to the center of me in #readme-app smoothly
      end
-     trigger xu60:scroller:moved
      end
     </script>    
     
@@ -260,13 +260,14 @@
                end
                end
 
-               on xu60:scroller:moved throttled at 16ms queue none
+               on xu60:scroller:moved throttled at 16ms queue last
                updateLines()
                end
 
                when $display changes highlight() then connect() end
 
                on scroll queue none
+               trigger xu60:scroller:moved
                if my scrollLeft + my clientWidth > my scrollWidth - 50 then
                set :c to first <xu60-version/> in $display[$display.length-1]
                set :next to :c's @xu-next
