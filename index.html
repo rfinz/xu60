@@ -18,12 +18,21 @@
      end
      set $hiStyles to it
      set $hiColors to [
-         "rgba(0,158,115, .3)",
-         "rgba(240,228,66, .3)",
-         "rgba(0,114,178, .3)",
-         "rgba(204,121,167, .3)",
-         "rgba(230,159,0, .3)",
-         "rgba(86,180,233, .3)"
+         "0,158,115",
+         "240,228,66",
+         "0,114,178",
+         "204,121,167",
+         "230,159,0",
+         "86,180,233"
+     ]
+     set $hiOpacities to [
+         "0.3",
+         "1.0",
+         "0.05"
+     ]
+     set $hiDecorations to [
+         "dotted",
+         "dashed"
      ]
      end
 
@@ -137,7 +146,7 @@
      set x2 to hT.x
      set y2 to hT.y + (hT.height / 2)
 
-     set color to $hiColors[(@data-highlight-mod of xC)]
+     set color to `rgba(${$hiColors[(@data-highlight-mod of xC)]}, 0.5)`
 
      if x1 != 0 and x2 != 0 then
      append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color, origin: xC, target: target} to lines
@@ -145,6 +154,15 @@
 
      end
      set $lines to lines
+     end
+
+     def insertStyles(doc)
+     for xC in <xu60-change/> in doc
+     set count to @xu-count of xC mod 6
+     set @data-highlight-mod of xC to count
+     set rulename to `xu-${@id of xC}`
+     $hiStyles.insertRule(`::highlight(${rulename}){background-color: rgba(${$hiColors[count]}, 0.3)}`)
+     end
      end
     </script>
   </head>
@@ -253,12 +271,7 @@
                make a <div.tc.bt.sticky.bg-white/> then set its textContent to event.detail.sender's @xu-message
                set its *bottom to 0
                then put it after event.detail.sender
-               for xC in <xu60-change/> in event.detail.sender
-               set :count to @xu-count of xC mod 6
-               set @data-highlight-mod of xC to :count
-               set rulename to `xu-${xC's @id}`
-               $hiStyles.insertRule(`::highlight(${rulename}){background-color: ${$hiColors[:count]}}`)
-               end
+               insertStyles(event.detail.sender)
                end
 
                on xu60:scroller:moved throttled at 16ms queue last
