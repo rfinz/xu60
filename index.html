@@ -161,7 +161,15 @@
      set count to @xu-count of xC mod 6
      set @data-highlight-mod of xC to count
      set rulename to `xu-${@id of xC}`
+     if (@xu-type of xC) == "xu-target" then 
      $hiStyles.insertRule(`::highlight(${rulename}){background-color: rgba(${$hiColors[count]}, 0.3)}`)
+     else
+     if count mod 2 == 0 then
+     $hiStyles.insertRule(`::highlight(${rulename}){background-color: rgba(${$hiColors[count]}, .1); text-decoration: rgba(${$hiColors[count]}, 1) dotted underline overline 3px;) }`)
+     else
+     $hiStyles.insertRule(`::highlight(${rulename}){background-color: rgba(${$hiColors[count]}, .1); text-decoration: rgba(${$hiColors[count]}, 1) dashed underline overline 3px;) }`)    
+     end
+     end
      end
      end
     </script>
