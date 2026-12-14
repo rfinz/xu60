@@ -194,7 +194,7 @@
           <h1 class="w-100 f12-l f10-m f6-s f-heading b lh-solid my1 pt6-l pt4 bg-white tc outline">xu60</h1>
           <h2 class="w-100 f7-m f5-s tracked-mega-l tracked-m lh-solid my2 pt3 bg-white tc outline v-baseline">needed now more than ever</h2>
           <p class="w-100 outline bg-white p3 my2"><b class="dim">xu60</b> is a simple API for serving content-addressable text. this API, combined with a little javascript and some creative HTML, becomes a tactile medium for exploring ideas, visualizing code, crafting text applications, and bringing the sparkle of the great intertwingularity to the Web</p>
-          <p class="slate-gray-2 tc bg-white p3 measure-wide">for example, <b class="dim">xu60</b>'s git repository and this website share the same content (this website is the result of running <b class="dim">xu60</b> on the <b class="dim">xu60</b> repository). the result is a bit silly, but it enables things like this document history widget (below, under construction) that shows the the change history <i>*of the live website itself*</i>.</p>
+          <p class="slate-gray-2 tc bg-white p3 measure-wide">for example, <span class="magenta-3"> <b class="dim">xu60</b>'s git repository</span> and <span class="magenta-3">this website</span> share the <span class="magenta-3">same content</span> (this website is the result of running <b class="dim">xu60</b> on the <b class="dim">xu60</b> repository). the result is a bit silly, but it enables things like the document history widget below (under construction), that shows the the change history <i style="white-space: nowrap;">*of the live website itself*</i>. </p>
         </div>
         <div class="w-10"></div>
       </header>
@@ -328,7 +328,9 @@
     
     <main class="flex justify-around m0 p0">
       <div class="w-10"></div>
-      <div class="flex-column w-80">
+      <div class="flex flex-column items-center w-80">
+        <p class="slate-gray-2 tc bg-white p3 measure-wide">because <b class="dim">xu60</b> relies on existing version control technology to provide content addressing, <b class="dim">it</b> can be used with <span class="magenta-3">any existing content</span> that is already under version control. the document history widget above is written agnostically and can be used to compare changes across time for <i style="white-space: nowrap;">*any document in any existing repository*</i>&nbsp;&mdash; just transplant the relevant HTML/hyperscript and run <b class="dim">xu60</b> on it.</p>
+        <p class="slate-gray-2 tc bg-white p3 measure">as this project continues to mature, <b class="dim">xu60</b> will grow to encompass both the backend API and a library of visual components that implement the relevant conceptual primitives.</p>
         <p class="outline bg-white p3 my2 measure-wide pre-wrap" hx-get="/content/main.html" hx-trigger="load">
         </p>
       </div>
