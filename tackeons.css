@@ -7839,6 +7839,13 @@ img { display: block; max-width: 100%; }
     }
 }
 
+#version-app > div.xu-active.xu-dblclicked {
+    overflow-x: scroll;
+    overscroll-behavior-x: contain;
+    border-top: solid 3px;
+    border-bottom: solid 3px;
+}
+
 @container (min-width:80em) {
     div.xu-other {
         transition: width .3s ease-in-out;
