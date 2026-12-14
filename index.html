@@ -41,8 +41,8 @@
      let r = new Range();
      let n = Number(xC.getAttribute('xu-highlight'));
      let offset = 0;
-     r.setStartAfter(xC);
      let nibling = xC.nextSibling;
+     r.setStart(nibling, 0);
      while(nibling && offset <= n){
          if(logging){
              console.log("LOOPING", nibling, n, offset);
