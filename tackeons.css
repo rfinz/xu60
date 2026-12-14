@@ -7797,14 +7797,14 @@ img { display: block; max-width: 100%; }
 
 */
 
-#readme-app {
+#version-app {
     scroll-snap-type: x proximity;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
 }
 
 @container (min-width:80em) {
-    #readme-app > div.xu-active {
+    #version-app > div.xu-active {
         transition: all .3s ease-in-out;
         width: 60%;
         filter: none;
@@ -7822,7 +7822,7 @@ img { display: block; max-width: 100%; }
 }
 
 @container (max-width:80em) {
-    #readme-app > div.xu-active {
+    #version-app > div.xu-active {
         transition: all .3s ease-in-out;
         width: 90%;
         filter: none;

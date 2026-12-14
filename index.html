@@ -180,9 +180,9 @@
      if I do not match .xu-active then
      empty #subspace
      take .xu-active with .xu-other then wait 300ms
-     then scroll to the center of me in #readme-app smoothly then settle
+     then scroll to the center of me in #version-app smoothly then settle
      then wait 300ms
-     scroll to the center of me in #readme-app smoothly
+     scroll to the center of me in #version-app smoothly
      end
      end
     </script>    
@@ -190,14 +190,14 @@
     <div id="outer" class="slate-gray-1">
       <header id="headline" class="flex justify-around">
         <div class="w-10"></div>
-        <div class="flex-column w-80">
-          <h1 class="f12-l f10-m f6-s f-heading b lh-solid my1 pt6-l pt4 bg-white tc outline">xu60</h1>
-          <h2 class="f7-m f5-s tracked-mega-l tracked-m lh-solid my2 pt3 bg-white tc outline v-baseline">needed now more than ever</h2>
-          <p class="outline bg-white p3 my2"><b class="dim">xu60</b> is a simple API for serving content-addressable text. this API, combined with a little javascript and some creative HTML, becomes a tactile medium for exploring ideas, visualizing code, crafting text applications, and bringing the sparkle of the great intertwingularity to the Web</p>
+        <div class="flex flex-column items-center w-80">
+          <h1 class="w-100 f12-l f10-m f6-s f-heading b lh-solid my1 pt6-l pt4 bg-white tc outline">xu60</h1>
+          <h2 class="w-100 f7-m f5-s tracked-mega-l tracked-m lh-solid my2 pt3 bg-white tc outline v-baseline">needed now more than ever</h2>
+          <p class="w-100 outline bg-white p3 my2"><b class="dim">xu60</b> is a simple API for serving content-addressable text. this API, combined with a little javascript and some creative HTML, becomes a tactile medium for exploring ideas, visualizing code, crafting text applications, and bringing the sparkle of the great intertwingularity to the Web</p>
+          <p class="slate-gray-2 tc bg-white p3 measure-wide">for example, <b class="dim">xu60</b>'s git repository and this website share the same content (this website is the result of running <b class="dim">xu60</b> on the <b class="dim">xu60</b> repository). the result is a bit silly, but it enables things like this document history widget (below, under construction) that shows the the change history <i>*of the live website itself*</i>.</p>
         </div>
         <div class="w-10"></div>
       </header>
-      <p class="slate-gray-2 tc bg-white">&darr;&darr;&darr; <b class="dim">xu60</b> demo application under construction &darr;&darr;&darr;</p>
 
       <script type="text/hyperscript-template" id="panel">
        <div _="install ScrollLock" xu-object=${oid} class="panel outline bg-white w-25 flex-none truncate o8 glow h7 f-mono-code xu-other">
@@ -216,16 +216,16 @@
       <script type="text/hyperscript-template"
               _="init
                     default ^bbox to {height: 0}
-                    settle #readme-app
+                    settle #version-app
                     set ^initialScroll to window.scrollY
-                    measure #readme-app
+                    measure #version-app
                     then set ^bbox to it
                     set #subspace's *top to ^bbox.top + ^initialScroll
                     end
 
                     on resize from window
-                    settle #readme-app
-                    measure #readme-app
+                    settle #version-app
+                    measure #version-app
                     then set mRA to it
 
                     if ^bbox.height != mRA.height then
@@ -247,8 +247,8 @@
        </svg>
       </script>
 
-      <div id="readme-app"
-           xu-doc="/README.md"
+      <div id="version-app"
+           xu-doc="/index.html"
            _="init
                fetch `/versions${@xu-doc}`
                then set $versions to result.trim().split('\n')
