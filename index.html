@@ -94,7 +94,12 @@
      set y1 to hO.y + (hO.height / 2)
 
      measure closest .panel to xC then
-     set offX1 to its right
+     set maxX1 to its right
+     set minX1 to its left
+
+     measure closest .panel to target then
+     set maxX2 to its right
+     set minX2 to its left
 
      set hT to CSS.highlights.get(`xu-${@id of target}`)
      if not hT then break end
@@ -106,7 +111,7 @@
      set color to $hiColors[(@data-highlight-mod of xC)]
 
      if x1 != 0 and x2 != 0 then
-     append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color, origin: xC, target: target} to lines
+     append {x1: Math.max(Math.min(x1, maxX1), minX1), y1: y1, x2: Math.min(Math.max(x2, maxX2), minX2), y2: y2, color: color, origin: xC, target: target} to lines
      end
 
      end
@@ -128,7 +133,12 @@
      set y1 to hO.y + (hO.height / 2)
 
      measure closest .panel to xC then
-     set offX1 to its right
+     set maxX1 to its right
+     set minX1 to its left
+
+     measure closest .panel to target then
+     set maxX2 to its right
+     set minX2 to its left
 
      set hT to CSS.highlights.get(`xu-${@id of target}`)
      if not hT then break end
@@ -140,7 +150,7 @@
      set color to `rgba(${$hiColors[(@data-highlight-mod of xC)]}, 0.5)`
 
      if x1 != 0 and x2 != 0 then
-     append {x1: Math.min(x1, offX1), y1: y1, x2: x2, y2: y2, color: color, origin: xC, target: target} to lines
+     append {x1: Math.max(Math.min(x1, maxX1), minX1), y1: y1, x2: Math.max(Math.min(x2, maxX2), minX2), y2: y2, color: color, origin: xC, target: target} to lines
      end
 
      end
