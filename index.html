@@ -190,6 +190,7 @@
      if I do not match .xu-active then
      empty #subspace
      take .xu-active with .xu-other then wait 300ms
+     remove .xu-dblclicked from .xu-other
      then scroll to the center of me in #version-app smoothly then settle
      then wait 300ms
      scroll to the center of me in #version-app smoothly
@@ -199,6 +200,9 @@
      if I match .xu-active then
      toggle .xu-dblclicked
      end
+
+     on mousedown
+     if event.detail > 1 then halt the event's default end
 
      end
     </script>    
