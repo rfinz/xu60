@@ -248,10 +248,11 @@
                     measure #version-app
                     then set mRA to it
 
-                    if ^bbox.height != mRA.height then
+                    if ^bbox.top != mRA.top then
                     set ^bbox to mRA
                     set ^initialScroll to window.scrollY
                     set #subspace's *top to ^bbox.top + ^initialScroll
+                    connect()
                     end
                     "
               live>
