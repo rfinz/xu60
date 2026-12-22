@@ -307,7 +307,7 @@
                on scroll queue last
                trigger xu60:scroller:moved
                measure $display[$display.length-1]
-               if my scrollLeft + my clientWidth > my scrollWidth - ((its width)/2) then
+               if my scrollLeft + my clientWidth > my scrollWidth - (its width) then
                set :c to first <xu60-version/> in $display[$display.length-1]
                set :next to :c's @xu-next
                if :next then
@@ -319,7 +319,7 @@
                show :panel with hidden
                end
                if $display.length > 6 then
-               measure $display[0] then scroll me left by (its width + $gap) instantly
+               measure first <div.panel:not([hidden])/> in me then scroll me left by (its width + $gap) instantly
                hide $display[0] with hidden
                end
                end
@@ -329,7 +329,7 @@
                end
 
                measure $display[0]
-               if my scrollLeft < ((its width)/2) then
+               if my scrollLeft < (its width) then
                set :c to first <xu60-version/> in $display[0]
                set :previous to :c's @xu-previous
                if :previous then
@@ -343,12 +343,11 @@
                if $display.length > 6 then
                hide $display[$display.length-1] with hidden
                end
-               -- scroll me right by 1px instantly
+               measure first <div.panel:not([hidden])/> in me then scroll me right by (its width + $gap) instantly
                end
                set $display to <div.panel:not([hidden])/> in me
                set displayIDs to $display mapped to @xu-object
                if displayIDs != ^displayIDs then set ^displayIDs to displayIDs end
-               measure $display[0] then scroll me right by (its width + $gap) instantly
                end
                trigger xu60:scroller:moved
                "
