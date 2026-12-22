@@ -11,6 +11,7 @@
     <script type="text/hyperscript-component" src="/components/xu_hyperscript-components.html"></script>
     <script type="text/hyperscript">
      init
+     set $gap to 16
      js()
      const s = new CSSStyleSheet();
      document.adoptedStyleSheets.push(s);
@@ -247,6 +248,9 @@
                     settle #version-app
                     measure #version-app
                     then set mRA to it
+                    if window.matchMedia('(min-width:64em)') then set $gap to 32 end
+                    if window.matchMedia('(min-width:48em)') then set $gap to 16 end
+                    if window.matchMedia('(min-width:30em)') then set $gap to 8 end
 
                     if ^bbox.top != mRA.top then
                     set ^bbox to mRA
@@ -302,7 +306,8 @@
 
                on scroll
                trigger xu60:scroller:moved
-               if my scrollLeft + my clientWidth > my scrollWidth - 50 then
+               measure $display[$display.length-1]
+               if my scrollLeft + my clientWidth > my scrollWidth - (its width) then
                set :c to first <xu60-version/> in $display[$display.length-1]
                set :next to :c's @xu-next
                if :next then
@@ -310,12 +315,15 @@
                render #panel with oid: :next then put it at the end of me then settle
                then put :next at the end of $loaded
                else
-               set :panel to <div.panel/> in me where it's @xu-object is :next
+               set :panel to <div.panel/> in me where its @xu-object is :next
                show :panel with hidden
+               end
+               if $display.length > 6 then
+               measure $display[0] then scroll me left by (its width + $gap) instantly
+               hide $display[0] with hidden
                end
                scroll me left by 1px instantly
                else
-               pick items start to ($display.length - 5) of $display then hide it with hidden
                end
                set $display to <div.panel:not([hidden])/> in me
                set displayIDs to $display mapped to @xu-object
@@ -330,7 +338,7 @@
                render #panel with oid: :previous then put it at the start of me then settle
                then put :previous at the start of $loaded
                else
-               set :panel to <div.panel/> in me where it's @xu-object is :previous
+               set :panel to <div.panel/> in me where its @xu-object is :previous
                show :panel with hidden then wait 50ms
                end
                hide $display[$display.length-1] with hidden
