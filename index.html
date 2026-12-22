@@ -304,10 +304,10 @@
 
                when ^displayIDs changes highlight() then connect() end
 
-               on scroll
+               on scroll queue last
                trigger xu60:scroller:moved
                measure $display[$display.length-1]
-               if my scrollLeft + my clientWidth > my scrollWidth - (its width) then
+               if my scrollLeft + my clientWidth > my scrollWidth - ((its width)/2) then
                set :c to first <xu60-version/> in $display[$display.length-1]
                set :next to :c's @xu-next
                if :next then
@@ -322,32 +322,35 @@
                measure $display[0] then scroll me left by (its width + $gap) instantly
                hide $display[0] with hidden
                end
-               scroll me left by 1px instantly
-               else
                end
                set $display to <div.panel:not([hidden])/> in me
                set displayIDs to $display mapped to @xu-object
                if displayIDs != ^displayIDs then set ^displayIDs to displayIDs end
                end
-               
-               if my scrollLeft is 0 then
+
+               measure $display[0]
+               if my scrollLeft < ((its width)/2) then
                set :c to first <xu60-version/> in $display[0]
                set :previous to :c's @xu-previous
                if :previous then
                if $loaded does not contain :previous then
-               render #panel with oid: :previous then put it at the start of me then settle
+               render #panel with oid: :previous then put it at the start of me
                then put :previous at the start of $loaded
                else
                set :panel to <div.panel/> in me where its @xu-object is :previous
-               show :panel with hidden then wait 50ms
+               show :panel with hidden
                end
+               if $display.length > 6 then
                hide $display[$display.length-1] with hidden
-               scroll me right by 1px instantly
+               end
+               -- scroll me right by 1px instantly
                end
                set $display to <div.panel:not([hidden])/> in me
                set displayIDs to $display mapped to @xu-object
                if displayIDs != ^displayIDs then set ^displayIDs to displayIDs end
+               measure $display[0] then scroll me right by (its width + $gap) instantly
                end
+               trigger xu60:scroller:moved
                "
            class="flex flex-nowrap items-end gc5-l gc4-m gc3 nowrap h-auto py1 px4 overflow-x-scroll trans-all"
       >
