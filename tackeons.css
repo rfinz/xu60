@@ -7852,6 +7852,7 @@ img { display: block; max-width: 100%; }
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        overscroll-behavior-y: contain;
 
         content-visibility: auto;
     }
@@ -7863,6 +7864,7 @@ img { display: block; max-width: 100%; }
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        overscroll-behavior-y: contain;
 
         content-visibility: auto;
     }
